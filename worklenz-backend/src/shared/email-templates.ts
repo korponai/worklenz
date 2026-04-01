@@ -4,7 +4,7 @@ import {sendEmail} from "./email";
 import {sanitize} from "./utils";
 import FileConstants from "./file-constants";
 
-const FRONTEND_URL = process.env.FRONTEND_URL || "worklenz.com";
+const FRONTEND_URL = (process.env.FRONTEND_URL || "worklenz.com").replace(/^https?:\/\//, "");
 
 export function sendWelcomeEmail(email: string, name: string) {
   let content = FileConstants.getEmailTemplate(IEmailTemplateType.Welcome) as string;
